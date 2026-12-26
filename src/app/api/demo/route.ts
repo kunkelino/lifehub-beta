@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { randomBytes } from "node:crypto";
-import { getAuth } from "@/lib/auth";
+import { ensureAuthMigrated, getAuth } from "@/lib/auth";
 import { ensureUserDefaults } from "@/lib/seed";
 
 /**
@@ -9,6 +9,7 @@ import { ensureUserDefaults } from "@/lib/seed";
  */
 export async function POST(req: Request) {
   try {
+    await ensureAuthMigrated();
     const suffix = randomBytes(4).toString("hex");
     const email = `demo-${suffix}@demo.lifehub.local`;
     const password = randomBytes(12).toString("base64url");
