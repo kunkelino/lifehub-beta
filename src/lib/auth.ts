@@ -36,7 +36,7 @@ function createAuth() {
         maxAge: 5 * 60,
       },
     },
-    trustedOrigins: ["http://localhost:3000", "https://*.vercel.app", "https://omniaihub.net"],
+    trustedOrigins: ["http://localhost:3000", "https://*.vercel.app", "https://omniaihub.net", "https://*.omniaihub.net"],
     plugins: [nextCookies()],
   });
 }
